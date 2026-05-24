@@ -46,3 +46,17 @@ Based on these metrics, the Autoscaler works together with MIG to create/remove 
 * application performance is maintained
 * high availability is achieved
 * cost-effective architecture is created.
+
+# LAB (Instance Template + Preemptive VM + MIG + Auto Scaling + LB)
+
+# About Lab
+
+IN Load Balancer, It only take the responsiblility of distributing traffic, Routing. But for managing the scaling, healing, re built, Roling Updates a backend type is required. As we discuss MIG do all these VM management functionalities, So MIG is used as backend type of LB, But also there are alternatives like unmanaged Instaance Group (Auto scaling, healing, re building should be managed manually), Network Endpoint Group (NEG - without using VM's LB directly sends the traffic to pods, container, specific IP's, Cloud Runs), Server less Backend (LB directly sends traffic to cloud run/App Engine/Cloud Function). 
+
+So now we configure Template Instance that creates Preemptive VM's, An LB with MIG as backend Type to Auto Scale.
+
+# AIM -
+To create an Architecture that is cost optimized and highly available behaviour for an Application.
+
+# Flow
+When a traffic reaches the Load Balancer (An entry point) with high load then it route the traffic and distribute them to all backend servers. At the same time the MIG will check the matrix like CPU/Memory over utilization or health check'f of backend VM's and Auto Scale by using pre configuered Instance Template. Also auto heal the failed VM's. So the application will be highly available and also as the VM's being used are preemptive the architecture is cost effective.
